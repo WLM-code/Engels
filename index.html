@@ -1,3 +1,4 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>A-klas Engels</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Fredoka:wght@500;600;700&display=swap">
@@ -232,6 +233,8 @@ input[type=text],textarea{border:2.5px solid var(--outline);border-radius:14px}
 .dot.ans{background:var(--cat-bg)}
 .dot.cur{background:var(--cat);color:var(--on-cat);box-shadow:2px 2px 0 var(--outline)}
 .opt.sel{background:var(--cat-bg);border-color:var(--cat);box-shadow:3px 3px 0 var(--cat)}
+.clockwrap{display:flex;justify-content:center}.clockwrap svg{width:min(230px,62vw);height:auto}
+.sec>.muted{font-size:.92rem}
 </style>
 
 <div class="app">
@@ -265,7 +268,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 
 /* ---------- opslag ---------- */
 const KEY='aklas-engels-v1';
-let store={mastery:{},rubrics:[],unit:'c1',checks:{},stickers:{},lv:{},unlockAll:false};
+let store={part:'ch',mastery:{},rubrics:[],unit:'c1',checks:{},stickers:{},lv:{},unlockAll:false};
 try{const r=localStorage.getItem(KEY);if(r)store=Object.assign(store,JSON.parse(r))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
 
@@ -630,7 +633,303 @@ They are shy but very funny.=Ze zijn verlegen maar erg grappig.`),
  ['Short forms','He is → ___','He\'s',['Hes','He\'is','Hee\'s'],'is wordt \'s: he\'s.']]}
 ];
 const ALL={id:'all',label:'Alles',pages:'alle thema’s'};
-const curUnits=()=>S.unit==='all'?UNITS:[UNITS.find(u=>u.id===S.unit)||UNITS[4]];
+const isNum0=0;
+/* ---------- Chapter 2 en 3 (Learning corner: Theme words, Stones, Grammar) ---------- */
+const NW=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+const G4='Grammar 4 · Yes/no questions',G5='Grammar 5 · Negative sentences',G6='Grammar 6 · Word order',
+      G7='Grammar 7 · Some and any',G8='Grammar 8 · Plurals',G9='Grammar 9 · This, that, these, those';
+const CH=[
+{id:'ch2',chap:true,free:true,part:'ch',letter:'A',clock:true,label:'Ch 2 · Time for school',pages:'blz. 92–135',
+ words:parse(`At school
+assignment=opdracht
+backpack=rugzak
+desk=bureau
+diary=agenda
+homework=huiswerk
+locker=kluisje
+mark=cijfer
+notebook=schrift
+school hall=aula
+test=toets
+timetable=lesrooster
+to fail=onvoldoende halen
+to pass=voldoende halen
+to study for=leren voor
+Ordinals
+first=eerste
+second=tweede
+third=derde
+fourth=vierde
+fifth=vijfde
+sixth=zesde
+seventh=zevende
+eighth=achtste
+ninth=negende
+tenth=tiende
+eleventh=elfde
+twelfth=twaalfde
+thirteenth=dertiende
+fourteenth=veertiende
+fifteenth=vijftiende
+nineteenth=negentiende
+twentieth=twintigste
+twenty-first=eenentwintigste
+School subjects
+art=tekenen
+arts and crafts=handenarbeid
+biology=biologie
+Dutch=Nederlands
+economics=economie
+English=Engels
+French=Frans
+geography=aardrijkskunde
+German=Duits
+history=geschiedenis
+maths=wiskunde
+music=muziek
+Physical Education|PE=gymnastiek/LO
+tutor hour=mentoruur
+Likes and dislikes
+boring=saai
+difficult=moeilijk
+fine=prima
+great=geweldig
+horrible=vreselijk
+interesting=interessant
+to be crazy about=gek zijn op
+to be into=heel leuk vinden
+to dislike=niet leuk vinden
+to enjoy=genieten van
+to hate=haten
+to like=leuk vinden
+useful=nuttig
+useless=nutteloos`),
+ stones:parse(`Stone 4 · Talking about the time
+What time is it?|Could you tell me the time, please?|What's the time, please?=Hoe laat is het?
+It's two o'clock.=Het is twee uur.
+It's half past seven.=Het is half acht.
+It's a quarter past two.=Het is kwart over twee.
+It's a quarter to three.=Het is kwart voor drie.
+It's twenty minutes past two.=Het is twintig minuten over twee.
+It's ten to three.=Het is tien voor drie.
+Stone 5 · Talking about timetables
+When is English?=Wanneer is Engels?
+When is our next break?=Wanneer hebben we onze volgende pauze?
+Do we have music before or after our lunch break?=Hebben we muziek voor of na onze lunchpauze?
+Do we have history in classroom 34?=Hebben we geschiedenis in lokaal 34?
+We have art in the afternoon.=We hebben 's middags tekenen.
+I don't have economics after tutor hour.=Ik heb geen economie na mentoruur.
+My day starts with two hours of PE.=Mijn dag begint met twee uur LO/gym.
+The school week ends with maths.=De schoolweek eindigt met wiskunde.
+Stone 6 · Talking about likes and dislikes
+What do you like about school?=Wat vind je leuk aan school?
+What do you enjoy doing after school?=Wat vind je leuk om te doen na school?
+What is your favourite subject?=Wat is je favoriete vak?
+Is history your least favourite class?=Is geschiedenis je minst favoriete les?
+My favourite subject is French, because it sounds so cool.=Mijn favoriete vak is Frans, omdat het zo cool klinkt.
+I'm crazy about German, because I like learning new things.=Ik ben gek op Duits, omdat ik het leuk vind nieuwe dingen te leren.
+Our school is great, because we do fun projects every year.=Onze school is leuk, omdat we elk jaar leuke projecten doen.
+I dislike geography.=Ik vind aardrijkskunde niet leuk.
+I think it's a difficult subject.=Ik vind het een moeilijk vak.
+I'm not good at it.=Ik ben er niet goed in.`),
+ grammar:[
+ [G4,'___ you his brother?','Are',['Do','Does','Is'],'Bij am, are, is en can zet je het werkwoord voorop: Are you…?'],
+ [G4,'___ you tell me about yourself?','Can',['Do','Does','Are'],'Can is een apart werkwoord: Can you…? Je gebruikt geen do.'],
+ [G4,'___ your teacher nice?','Is',['Does','Do','Are'],'Bij is zet je is voorop: Is your teacher…?'],
+ [G4,'___ you like him?','Do',['Are','Does','Is'],'Bij andere werkwoorden gebruik je do/does. Bij you hoort do.'],
+ [G4,'___ he have a dog?','Does',['Do','Is','Has'],'Bij he, she en it hoort does.'],
+ [G4,'___ she walk to school?','Does',['Do','Is','Are'],'she → does.'],
+ [G4,'___ your friends live near school?','Do',['Does','Are','Is'],'Your friends is meervoud (they), dus do.'],
+ [G4,'___ we have maths after the break?','Do',['Does','Are','Is'],'We → do.'],
+ [G4,'___ your brother play football?','Does',['Do','Is','Are'],'Your brother is he, dus does.'],
+ [G4,'___ you got two cats?','Have',['Has','Do','Are'],'Bij have got zet je have voorop: Have you got…?'],
+ [G4,'___ she got history at two o’clock?','Has',['Have','Does','Is'],'Bij she hoort has: Has she got…?'],
+ [G4,'Does she ___ to school?','walk',['walks','walking','walked'],'Na does gebruik je de gewone werkwoordsvorm, zonder -s: Does she walk?'],
+ [G4,'Do you ___ English on Monday?','have',['has','having','haves'],'Na do gebruik je have.'],
+ [G5,'I am ___ his brother.','not',['don’t','doesn’t','no'],'Bij am zet je not erachter: I am not.'],
+ [G5,'He ___ my friend.','isn’t',['aren’t','don’t','doesn’t'],'Bij is hoort isn’t (is not).'],
+ [G5,'You ___ here.','aren’t',['isn’t','don’t','doesn’t'],'Bij you hoort are, dus aren’t.'],
+ [G5,'I ___ tell you the answer.','can’t',['don’t','doesn’t','isn’t'],'Can’t = cannot.'],
+ [G5,'I ___ like him.','don’t',['doesn’t','isn’t','not'],'Bij andere werkwoorden gebruik je don’t of doesn’t. Bij I hoort don’t.'],
+ [G5,'He ___ have a dog.','doesn’t',['don’t','isn’t','hasn’t'],'Bij he, she en it hoort doesn’t.'],
+ [G5,'She ___ walk to school.','doesn’t',['don’t','isn’t','aren’t'],'she → doesn’t.'],
+ [G5,'We ___ have maths on Friday.','don’t',['doesn’t','aren’t','haven’t'],'We → don’t.'],
+ [G5,'My brother ___ like geography.','doesn’t',['don’t','isn’t','aren’t'],'My brother is he, dus doesn’t.'],
+ [G5,'They ___ my classmates.','aren’t',['isn’t','don’t','doesn’t'],'Bij they hoort are, dus aren’t.'],
+ [G5,'I ___ got two cats.','haven’t',['don’t','doesn’t','hasn’t'],'Bij have got: I haven’t got.'],
+ [G5,'She ___ got history at two o’clock.','hasn’t',['haven’t','doesn’t','isn’t'],'Bij she hoort hasn’t got.'],
+ [G5,'She doesn’t ___ economics after tutor hour.','have',['has','having','haves'],'Na doesn’t gebruik je have, zonder -s.'],
+ [G6,'“Zij heeft op dinsdag geschiedenis op school.” Welke zin klopt?','She has history at school on Tuesday.',['She has at school history on Tuesday.','She history has at school on Tuesday.','She has at school on Tuesday history.'],'Volgorde: wie – wat doet – wat – waar – wanneer.'],
+ [G6,'“Wij hebben thuis bloemen.” Welke zin klopt?','We have flowers at home.',['We flowers have at home.','We have at home flowers.','At home we flowers have.'],'Eerst wie en het werkwoord, dan wat, dan waar.'],
+ [G6,'“Zij koken elke maandag het avondeten.” Welke zin klopt?','They cook dinner every Monday.',['They every Monday cook dinner.','They cook every Monday dinner.','They dinner cook every Monday.'],'Wanneer (every Monday) komt achteraan.'],
+ [G6,'“Mijn nieuwe schoenen staan beneden.” Welke zin klopt?','My new shoes are downstairs.',['My new shoes downstairs are.','Are my new shoes downstairs.','Downstairs my new shoes are.'],'Wie – werkwoord – waar.'],
+ [G6,'“Paarden houden niet van regen.” Welke zin klopt?','Horses don’t like rain.',['Horses like don’t rain.','Horses don’t rain like.','Don’t horses like rain.'],'Wie – don’t like – wat.'],
+ [G6,'“Ik speel op zaterdag voetbal bij de club.” Welke zin klopt?','I play football at the club on Saturday.',['I play at the club football on Saturday.','I football play at the club on Saturday.','I at the club play football on Saturday.'],'Waar komt vóór wanneer: at the club on Saturday.'],
+ [G6,'“Onze docent heeft een grote tas in het lokaal.” Welke zin klopt?','Our teacher has a big bag in the classroom.',['Our teacher has in the classroom a big bag.','Our teacher a big bag has in the classroom.','Has our teacher a big bag in the classroom.'],'Wie – werkwoord – wat – waar.'],
+ [G6,'“Hij kijkt elke avond thuis tv.” Welke zin klopt?','He watches TV at home every evening.',['He watches at home TV every evening.','He every evening watches TV at home.','He TV watches at home every evening.'],'Wie – werkwoord – wat – waar – wanneer.'],
+ [G6,'“Mijn zus houdt niet van wiskunde.” Welke zin klopt?','My sister doesn’t like maths.',['My sister like doesn’t maths.','My sister doesn’t maths like.','Doesn’t my sister like maths.'],'Wie – doesn’t like – wat.'],
+ [G6,'“De leerlingen eten om twaalf uur lunch in de aula.” Welke zin klopt?','The pupils eat lunch in the school hall at twelve o’clock.',['The pupils eat in the school hall lunch at twelve o’clock.','The pupils lunch eat in the school hall at twelve o’clock.','The pupils in the school hall eat lunch at twelve o’clock.'],'Wat – waar – wanneer, in die volgorde.']
+ ]},
+{id:'ch3',chap:true,free:true,part:'ch',letter:'B',label:'Ch 3 · Food talk',pages:'blz. 140–183',
+ words:parse(`Groceries
+biscuits=koekjes
+cereal=ontbijtgranen
+chips=patat, friet
+crisps=chips
+fish=vis
+fruit=fruit
+(ice) tea|ice tea|iced tea|tea=(ijs)thee
+juice=sap
+meat=vlees
+milk=melk
+rice=rijst
+salad=salade
+soup=soep
+vegetables=groenten
+In the kitchen
+bag=zak
+bottle=fles
+box=doos
+can=blik
+carton=(drink)pak
+cup=kopje
+grams=gram
+(half a) kilo|kilo|half a kilo=(een halve) kilo
+jar=pot
+litre=liter
+piece=stuk
+pound=pond
+slice=plak, snee
+teaspoon=theelepel
+Flavours
+awful=verschrikkelijk
+bitter=bitter
+chewy=taai
+crunchy=knapperig
+delicious=heerlijk
+disgusting=heel vies
+dry=droog
+juicy=sappig
+salty=zout
+sour=zuur
+spicy=pittig
+strong=sterk
+sweet=zoet
+tasty=lekker
+At the restaurant
+cook=kok
+dessert=nagerecht
+dish=gerecht
+fork=vork
+glass=glas
+knife=mes
+main course=hoofdgerecht
+napkin=servet
+plate=bord
+side dish=bijgerecht
+spoon=lepel
+starter=voorgerecht
+to be hungry=honger hebben
+to be thirsty=dorst hebben`),
+ stones:parse(`Stone 7 · Buying things
+Could I have some fruit, please?=Zou ik wat fruit mogen, alstublieft?
+Anything else I can help you with?=Anders nog iets?
+This is all I need. Thank you.=Dit is alles wat ik nodig heb. Dank u wel.
+I need some eggs too.=Ik heb ook nog wat eieren nodig.
+How much is it altogether?=Wat kost het samen?
+It's one pound sixty.=Het kost één pond zestig.
+Are these avocados ripe?=Zijn deze avocado's rijp?
+Stone 8 · Talking about food
+What food do you like best?=Welk eten vind jij het lekkerst?
+What does the food taste like?=Hoe smaakt het eten?
+My favourite food is pizza because it smells delicious.=Mijn lievelingseten is pizza want het ruikt heerlijk.
+I don't really like this meal because the sauce is too sour.=Ik vind deze maaltijd niet echt lekker want de saus is te zuur.
+Stone 9 · Ordering something at a restaurant
+Can I see the menu, please?=Mag ik het menu, alstublieft?
+Could we order, please?=Zouden we kunnen bestellen, alstublieft?
+Would you like anything to drink?=Wilt u iets te drinken?
+I'd like an orange juice, please.=Ik wil graag een sinaasappelsap.
+What would you like for a starter?=Wat zou u willen als voorgerecht?
+I would like to have the pasta, please.=Ik zou graag de pasta willen, alstublieft.
+Could you pass me that napkin?=Kun je/Kunt u (me) dat servet even aangeven?
+Can I have a straw, please?=Mag ik een rietje, alstublieft?`),
+ grammar:[
+ [G7,'I want ___ sugar.','some',['any','a','an'],'In een bevestigende zin (+) gebruik je some.'],
+ [G7,'She has ___ cookies.','some',['any','a','an'],'Bevestigend (+): some.'],
+ [G7,'We need ___ milk and eggs.','some',['any','a','an'],'Bevestigend (+): some.'],
+ [G7,'She doesn’t have ___ food.','any',['some','a','an'],'In een ontkennende zin (–) gebruik je any.'],
+ [G7,'There aren’t ___ cookies.','any',['some','a','an'],'Ontkennend (–): any.'],
+ [G7,'I don’t need ___ help.','any',['some','a','an'],'Ontkennend (–): any.'],
+ [G7,'Do you have ___ oranges?','any',['some','a','an'],'In een vraag (?) gebruik je meestal any.'],
+ [G7,'Does she want ___ tomatoes?','any',['some','a','an'],'Vraag (?): any.'],
+ [G7,'Is there ___ juice in the fridge?','any',['some','a','an'],'Vraag (?): any.'],
+ [G7,'Can I have ___ water, please?','some',['any','a','an'],'Verwacht je ja als antwoord (bijvoorbeeld bij vragen om iets), dan gebruik je some.'],
+ [G7,'Can I get ___ vegetables?','some',['any','a','an'],'Je verwacht “ja”: some.'],
+ [G7,'Could I have ___ fruit, please?','some',['any','a','an'],'Je verwacht “ja”: some.'],
+ [G8,'one jacket – two ___','jackets',['jacketes','jackeys','jacket'],'Meestal plak je gewoon een -s achter het woord.'],
+ [G8,'one dog – three ___','dogs',['doges','dogies','dog'],'Gewoon -s.'],
+ [G8,'one bus – two ___','buses',['buss','busies','buss’s'],'Na -s, -x, -z, -ch en -sh krijg je -es.'],
+ [G8,'one box – five ___','boxes',['boxs','boxies','box'],'Na -x krijg je -es.'],
+ [G8,'one dish – two ___','dishes',['dishs','dishies','dish'],'Na -sh krijg je -es.'],
+ [G8,'one watch – three ___','watches',['watchs','watchies','watch'],'Na -ch krijg je -es.'],
+ [G8,'one class – two ___','classes',['classs','classies','class'],'Na -s krijg je -es.'],
+ [G8,'one hero – two ___','heroes',['heros','heroies','heroos'],'Medeklinker + o: meestal -es.'],
+ [G8,'one echo – two ___','echoes',['echos','echoies','echo'],'Medeklinker + o: -es.'],
+ [G8,'one tomato – two ___','tomatoes',['tomatos','tomatoies','tomato'],'Medeklinker + o: -es.'],
+ [G8,'one hobby – many ___','hobbies',['hobbys','hobbyes','hobby'],'Medeklinker + y: de y wordt -ies.'],
+ [G8,'one party – two ___','parties',['partys','partyes','party'],'Medeklinker + y: de y wordt -ies.'],
+ [G9,'___ pen here in my hand is mine.','This',['That','These','Those'],'Dichtbij en enkelvoud: this.'],
+ [G9,'___ apples in my hand are red.','These',['This','That','Those'],'Dichtbij en meervoud: these.'],
+ [G9,'Look at ___ boy over there!','that',['this','these','those'],'Ver weg en enkelvoud: that.'],
+ [G9,'___ books on the shelf across the room are yours.','Those',['These','This','That'],'Ver weg en meervoud: those.'],
+ [G9,'Are ___ avocados here in my basket ripe?','these',['this','that','those'],'Dichtbij en meervoud: these.'],
+ [G9,'Could you pass me ___ napkin on the other side of the table?','that',['this','these','those'],'Ver weg en enkelvoud: that.'],
+ [G9,'___ is my friend Sam, standing next to me.','This',['That','These','Those'],'Naast je, dus dichtbij: this.'],
+ [G9,'Do you like ___ sweets here in my bag?','these',['this','that','those'],'Dichtbij en meervoud: these.'],
+ [G9,'Is ___ your bag over there?','that',['this','these','those'],'Ver weg en enkelvoud: that.'],
+ [G9,'___ cookies at the other end of the room look nice.','Those',['These','This','That'],'Ver weg en meervoud: those.']
+ ]}
+];
+const ALLU=[...UNITS,...CH];
+/* klok */
+function clockSVG(h,m){const pt=(deg,r)=>{const a=(deg-90)*Math.PI/180;return [60+r*Math.cos(a),60+r*Math.sin(a)]};let t='';
+  for(let i=0;i<60;i++){const [x1,y1]=pt(i*6,i%5?54:50),[x2,y2]=pt(i*6,57);t+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="currentColor" stroke-width="${i%5?1:2.2}"/>`}
+  for(let i=1;i<=12;i++){const [x,y]=pt(i*30,40);t+=`<text x="${x.toFixed(1)}" y="${(y+4.2).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${i}</text>`}
+  const [hx,hy]=pt((h%12)*30+m*.5,28),[mx,my]=pt(m*6,43);
+  return `<svg viewBox="0 0 120 120" role="img" aria-label="Analoge klok" style="color:var(--ink)"><circle cx="60" cy="60" r="58" fill="#fff" stroke="var(--outline)" stroke-width="3"/>${t}<line x1="60" y1="60" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="var(--outline)" stroke-width="5" stroke-linecap="round"/><line x1="60" y1="60" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="var(--cat)" stroke-width="3.4" stroke-linecap="round"/><circle cx="60" cy="60" r="3.6" fill="var(--outline)"/></svg>`}
+function clockQs(){const nx=h=>h%12+1;
+  const P=[[0,h=>`It's ${NW[h]} o'clock.`],[15,h=>`It's a quarter past ${NW[h]}.`],[30,h=>`It's half past ${NW[h]}.`],[45,h=>`It's a quarter to ${NW[nx(h)]}.`],[20,h=>`It's twenty minutes past ${NW[h]}.`],[50,h=>`It's ten to ${NW[nx(h)]}.`]];
+  const plan=[...shuffle(P),...shuffle(P).slice(0,4)];
+  return shuffle(plan).map(([m,f])=>{const h=1+Math.floor(Math.random()*12);const right=f(h);
+    const pool=new Set();P.forEach(([,g])=>{pool.add(g(h));pool.add(g(nx(h)))});pool.delete(right);
+    const opts=shuffle([right,...shuffle([...pool]).slice(0,3)]);
+    return {t:'choice',prompt:'Hoe laat is het?',sub:'Kijk naar de klok',svg:clockSVG(h,m),opts,a:opts.indexOf(right),why:'Goed antwoord: '+right,summary:`${h}:${String(m).padStart(2,'0')} → ${right}`}})}
+/* doelen per hoofdstuk: Kun je / Ken je / Weet je + werkboek-aftekening */
+const CHINFO={
+ ch2:{test:'Toets A',
+  kun:[['I can use words, grammar and sentences I learned in primary school correctly.',[]],
+       ['I know words to do with school subjects and I can use them correctly.',[['School subjects','w|School subjects|0']]],
+       ['I can tackle difficult words by recognising a part of a word.',[]],
+       ['I can tell the time and talk about timetables and school subjects.',[['Klokkijken','clock'],['Stone 5','s|Stone 5 · Talking about timetables|0']]]],
+  ken:[['Woorden die te maken hebben met school, nummers en klokkijken.',[['School','w|At school|0'],['Nummers','w|Ordinals|0'],['Klok','clock']]]],
+  weet:[['Hoe je vragen met de present simple maakt.',[['Grammar 4','g|'+G4]]],
+        ['Hoe je ontkenning maakt met de present simple.',[['Grammar 5','g|'+G5]]],
+        ['Hoe je woorden in de juiste volgorde in een zin plaatst.',[['Grammar 6','g|'+G6]]]],
+  doen:['Maken t/m bladzijde 95: Getting started t/m exercise 21 Writing','Maken t/m bladzijde 106: D Speaking en Stones t/m Listening exercise 38','Maken t/m bladzijde 117: Exercise 39 t/m exercise 57 write the sentences','Maken t/m bladzijde 129: Exercise 58 Writing t/m Homework I love you'],
+  plan:'Toets A (hoofdstuk 2: woordjes, grammatica en stones): week 4 (23–27 nov) is de 1e optie, week 5 (30 nov–4 dec) de 2e optie.'},
+ ch3:{test:'Toets B',
+  kun:[['I know words to do with groceries and amounts of products, and I can use them correctly.',[['Groceries','w|Groceries|0'],['In the kitchen','w|In the kitchen|0']]],
+       ['I can buy food and describe what I eat.',[['Stone 7','s|Stone 7 · Buying things|0'],['Stone 8','s|Stone 8 · Talking about food|0']]],
+       ['I know more about the culture of Australia.',[]],
+       ['I can understand people talking about food.',[['Stone 9','s|Stone 9 · Ordering something at a restaurant|0']]]],
+  ken:[['Woorden die te maken hebben met eten en boodschappen.',[['Boodschappen','w|Groceries|0'],['Keuken','w|In the kitchen|0'],['Smaken','w|Flavours|0'],['Restaurant','w|At the restaurant|0']]]],
+  weet:[['Hoe en wanneer je some en any gebruikt.',[['Grammar 7','g|'+G7]]],
+        ['Hoe je meervoudsvormen maakt.',[['Grammar 8','g|'+G8]]],
+        ['Hoe je de aanwijzende voornaamwoorden gebruikt.',[['Grammar 9','g|'+G9]]]],
+  doen:['Maken t/m bladzijde 143: Getting started t/m exercise 21 writing','Maken t/m bladzijde 154: D Speaking en Stones t/m F Listening exercise 37','Maken t/m bladzijde 166: Exercise 39 Vocabulary t/m exercise 53','Maken t/m bladzijde 178: Exercise 56 t/m After reading'],
+  plan:'Toets B (hoofdstuk 3: woordjes, grammatica en stones): toetsweek, 11–12 januari.'}};
+
+const curUnits=()=>S.unit==='all'?UNITS:[ALLU.find(u=>u.id===S.unit)||UNITS[4]];
 const isNum=s=>/^\d+$/.test(s);
 
 /* ---------- toetsdoelen blz. 87 ---------- */
@@ -735,9 +1034,9 @@ function stickerList(){const o=[];JOURNEY.forEach((u,ui)=>{const L=levelsOf(u);c
 const earnedIds=()=>new Set(stickerList().filter(x=>x.earned).map(x=>x.id));
 function finishLevel(l,p){const before=earnedIds();const res=recordLevel(l,p);return {res,newS:stickerList().filter(x=>x.earned&&!before.has(x.id))}}
 function awardHTML(list){return list&&list.length?list.map(x=>`<div class="award">${stickerArt(x)}<div><b class="hero" style="font-size:1.5rem">Nieuwe sticker!</b><div>${esc(x.name)} · ${esc(JOURNEY[x.unit].label)}</div></div></div>`).join(''):''}
-function stickerBook(){const all=stickerList();const n=all.filter(x=>x.earned).length;
+function stickerBook(){const all0=stickerList();const inPart=ui=>partOf(JOURNEY[ui])===store.part;const all=all0.filter(x=>inPart(x.unit));const n=all.filter(x=>x.earned).length;
   return `<div class="stack"><h3>Jouw stickerboek</h3><div class="row"><div class="bar" aria-hidden="true"><i style="width:${n/all.length*100}%"></i></div><span class="muted" style="font-variant-numeric:tabular-nums"><b>${n}</b> van ${all.length}</span></div>
-  ${JOURNEY.map((u,ui)=>`<div class="bookpage"><span class="field-label">${esc(u.label)}</span><div class="book">${all.filter(x=>x.unit===ui).map(x=>`<div class="slot ${x.earned?'got':''} ${x.gold?'gold':''}" title="${esc(x.how)}">${stickerArt(x)}<span class="sname">${esc(x.earned?x.name:x.how)}</span></div>`).join('')}</div></div>`).join('')}</div>`}
+  ${JOURNEY.map((u,ui)=>!inPart(ui)?'':`<div class="bookpage"><span class="field-label">${esc(u.label)}</span><div class="book">${all.filter(x=>x.unit===ui).map(x=>`<div class="slot ${x.earned?'got':''} ${x.gold?'gold':''}" title="${esc(x.how)}">${stickerArt(x)}<span class="sname">${esc(x.earned?x.name:x.how)}</span></div>`).join('')}</div></div>`).join('')}</div>`}
 function resultMsg(r,t){const p=t?r/t:0;return p>=1?'PERFECT! Alles goed. Je bent een ster!':p>=.8?'Wat een mooi resultaat! Zo hoort het.':p>=.5?'Goed bezig! Nog even oefenen en het zit erin.':'Elke ronde maakt je sterker. Nog een keer? Jij kunt dit!'}
 
 /* ---------- toestand ---------- */
@@ -767,7 +1066,7 @@ function stoneQs(kind){
   if(kind==='stype')return items.map(it=>({t:'type',mode:'sentence',prompt:it.nl,sub:'Vertaal naar het Engels.',answers:[it.en,...it.alts],show:it.en,say:it.en,key:it.key,hint:hintFor(it.en),summary:it.nl+' → '+it.en}));
   return items.map(it=>({t:'build',prompt:it.nl,target:it.en,answers:[it.en,...it.alts],show:it.en,say:it.en,key:it.key,chips:shuffle(it.en.split(/\s+/).map((w,i)=>({w,i}))),summary:it.nl+' → '+it.en}))}
 function gramQs(){return shuffle(sel(allGram(),S.gg,x=>x.topic)).map(g=>{const opts=shuffle([g.a,...g.w]);
-  return {t:'choice',prompt:g.q,sub:g.topic,opts,a:opts.indexOf(g.a),why:g.why,key:g.key,summary:g.q.replace('___','«'+g.a+'»')}})}
+  return {t:'choice',prompt:g.q,sub:g.topic,opts,a:opts.indexOf(g.a),why:g.why,key:g.key,summary:g.q.includes('___')?g.q.replace('___','«'+g.a+'»'):g.q+' → '+g.a}})}
 
 function startQuiz(kind){
   let qs=kind==='gram'?gramQs():kind.startsWith('s')?stoneQs(kind):wordQs(kind);
@@ -821,27 +1120,41 @@ function unitMastery(u){const keys=[];u.words.forEach(g=>g.items.forEach(it=>key
 
 const REPU={id:'rep',label:'Herhaling',pages:'alle woorden',words:[],stones:[],grammar:[]};
 const TOETSU={id:'toets',label:'Oefentoetsen',pages:'thema 1 t/m 4',words:[],stones:[],grammar:[]};
-const JOURNEY=[...UNITS.filter(u=>u.id!=='c1'),TOETSU,UNITS.find(u=>u.id==='c1'),REPU];
+const JOURNEY=[...UNITS.filter(u=>u.id!=='c1'),TOETSU,UNITS.find(u=>u.id==='c1'),REPU,...CH];
+const partOf=u=>u.part||'bg';
+const PARTS=[['ch','Chapter 2 & 3'],['bg','Thema 1–4 & Chapter 1']];
 const PASS=.8;
 const unitDone=u=>levelsOf(u).every(passed);
-const unitOpenI=i=>store.unlockAll||i===0||unitDone(JOURNEY[i-1]);
+const unitOpenI=i=>store.unlockAll||i===0||JOURNEY[i].free||unitDone(JOURNEY[i-1]);
 const curUnitIdx=()=>{const i=JOURNEY.findIndex(u=>!unitDone(u));return i<0?JOURNEY.length-1:i};
-const SEC={w:'Woorden',s:'Stones',sy:'Stones',g:'Grammar',n:'Luisteren',ra:'Luisteren',a:'Luisteren',v:'Vlog',rw:'Herhalen',boss:'Eindlevel',test:'Oefentoets'};
-function journeyHTML(){let tot=0,done=0;JOURNEY.forEach(u=>{const L=levelsOf(u);tot+=L.length;done+=L.filter(passed).length});
+const SEC={w:'Woordjes stampen',s:'Zinnen vertalen & spellen',sy:'Zinnen vertalen & spellen',clock:'Zinnen vertalen & spellen',g:'Grammatica',n:'Luisteren',ra:'Luisteren',a:'Luisteren',v:'Vlog',rw:'Herhalen',boss:'Eindlevel',test:'Oefentoets'};
+const SECD={'Woordjes stampen':'Leer de betekenis en schrijf het Engelse woord altijd correct gespeld.','Zinnen vertalen & spellen':'Vertaal hele Stones-zinnen naar het Engels. Let op spelling, hoofdletters en woordvolgorde.','Grammatica':'Kies de juiste vorm. Bij elke vraag lees je kort waarom.','Herhalen':'Alle woorden, Engels → Nederlands en Nederlands → Engels.','Oefentoets':'Zoals de echte toets: je kunt terugbladeren en krijgt een cijfer.'};
+function journeyHTML(){const P=JOURNEY.map((u,i)=>[u,i]).filter(([u])=>partOf(u)===store.part);let tot=0,done=0;P.forEach(([u])=>{const L=levelsOf(u);tot+=L.length;done+=L.filter(passed).length});
   const cur=curUnitIdx();
-  return `<div class="journey" role="list">${JOURNEY.map((u,i)=>{const L=levelsOf(u);const d=L.filter(passed).length;const st=unitDone(u)?'done':!unitOpenI(i)?'lock':i===cur?'now':'open';
+  const toggle=`<div class="row" role="group" aria-label="Kies je onderdeel">${PARTS.map(([k,l])=>`<button class="pill" aria-pressed="${store.part===k}" data-act="part" data-v="${k}">${l}</button>`).join('')}</div>`;
+  return toggle+`<div class="journey" role="list">${P.map(([u,i])=>{const L=levelsOf(u);const d=L.filter(passed).length;const st=unitDone(u)?'done':!unitOpenI(i)?'lock':(i===cur&&!u.free)?'now':'open';
     return `<button class="stn ${st}" role="listitem" ${st==='lock'?'disabled':''} aria-pressed="${S.unit===u.id}" data-act="unit" data-v="${u.id}"><span class="stnico">${stk(['rainbow','heart','star','flower','moon'][i%5])}</span><b>${esc(u.label)}</b><small>${st==='lock'?'🔒 Op slot':st==='done'?'✓ Klaar':d+' / '+L.length+' levels'}</small></button>`}).join('')}</div>
-  <div class="row"><div class="bar" aria-hidden="true"><i style="width:${tot?done/tot*100:0}%"></i></div><span class="muted" style="font-variant-numeric:tabular-nums"><b>${Math.round(tot?done/tot*100:0)}%</b> van de hele reis · ${done} van ${tot} levels</span></div>`}
+  <div class="row"><div class="bar" aria-hidden="true"><i style="width:${tot?done/tot*100:0}%"></i></div><span class="muted" style="font-variant-numeric:tabular-nums"><b>${Math.round(tot?done/tot*100:0)}%</b> ${store.part==='ch'?'van chapter 2 en 3':'van de hele reis'} · ${done} van ${tot} levels</span></div>`}
 const curUnit=()=>JOURNEY.find(u=>u.id===S.unit)||JOURNEY[JOURNEY.length-1];
 const chunk=(a,n)=>{const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o};
 const passed=l=>!!(store.lv[l.id]&&store.lv[l.id].passed);
-const levelOpen=(L,i)=>store.unlockAll||i===0||passed(L[i-1]);
+const levelOpen=(L,i)=>store.unlockAll||i===0||L[i].free||passed(L[i-1]);
 const starsTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 const evenChunks=(a,max)=>{const n=Math.ceil(a.length/max)||1;return chunk(a,Math.ceil(a.length/n))};
 function levelsOf(u){const L=[],U=u.id;
   if(U==='toets'){[1,2,3,4].forEach(n=>L.push({id:`toets|${n}`,unit:'toets',kind:'test',n,title:`Oefentoets ${n}`,sub:'Mix van thema 1 t/m 4 · woorden, stones en grammar · met cijfer',pass:.55}));return L}
   if(U==='rep'){UNITS.forEach(x=>{const all=[];x.words.forEach(g=>g.items.forEach(it=>all.push(x.id+':'+it.en)));const ch=evenChunks(all,20);
     ch.forEach((c,ci)=>L.push({id:`rep|${x.id}|${ci}`,unit:'rep',src:x.id,kind:'rw',keys:c,title:x.label+(ch.length>1?` · deel ${ci+1}`:''),sub:`Alle woorden, beide kanten op (${c.length} woorden)`}))});return L}
+  if(u.chap){
+    u.words.forEach(g=>{const ch=evenChunks(g.items,15);ch.forEach((c,ci)=>L.push({id:`${U}|w|${g.name}|${ci}`,unit:U,kind:'w',group:g.name,keys:c.map(it=>U+':'+it.en),title:g.name+(ch.length>1?` · deel ${ci+1}`:''),sub:`Woordjes stampen (${c.length})`}))});
+    u.stones.forEach(g=>{const ch=evenChunks(g.items,10);ch.forEach((c,ci)=>L.push({id:`${U}|s|${g.name}|${ci}`,unit:U,kind:'s',group:g.name,keys:c.map(it=>U+':'+it.en),title:g.name+(ch.length>1?` · deel ${ci+1}`:''),sub:`Zinnen vertalen en spellen (${c.length})`}))});
+    if(u.clock)L.push({id:`${U}|clock`,unit:U,kind:'clock',title:'Klokkijken',sub:'Hoe laat is het? Kijk naar de klok (Stone 4)'});
+    [...new Set(u.grammar.map(r=>r[0]))].forEach(t=>{const idx=u.grammar.map((r,i)=>r[0]===t?i:-1).filter(i=>i>=0);L.push({id:`${U}|g|${t}`,unit:U,kind:'g',keys:idx.map(i=>U+':g'+i),title:t,sub:`Grammatica (${idx.length} vragen)`})});
+    const all=[];u.words.forEach(g=>g.items.forEach(it=>all.push(U+':'+it.en)));const rc=evenChunks(all,20);
+    rc.forEach((c,ci)=>L.push({id:`${U}|rw|${ci}`,unit:U,kind:'rw',keys:c,title:`Alle woordjes · deel ${ci+1}`,sub:`Beide kanten op (${c.length} woorden)`}));
+    [1,2,3].forEach(n=>L.push({id:`${U}|toets|${n}`,unit:U,kind:'test',src:U,n,m:3,title:`Oefentoets ${u.letter}${n}`,sub:`${CHINFO[U].test} · deel ${n} van 3 · woordjes, zinnen en grammatica · met cijfer`,pass:.55}));
+    L.push({id:`${U}|boss`,unit:U,kind:'boss',title:'Eindlevel',sub:'Alles door elkaar'});
+    L.forEach(l=>l.free=true);return L}
   u.words.forEach(g=>{const ch=evenChunks(g.items,12);ch.forEach((c,ci)=>L.push({id:`${U}|w|${g.name}|${ci}`,unit:U,kind:'w',group:g.name,keys:c.map(it=>U+':'+it.en),title:g.name+(ch.length>1?` · deel ${ci+1}`:''),sub:`Woorden leren en oefenen (${c.length})`}))});
   u.stones.forEach(g=>{const ch=evenChunks(g.items,10);ch.forEach((c,ci)=>L.push({id:`${U}|s|${g.name}|${ci}`,unit:U,kind:'s',group:g.name,keys:c.map(it=>U+':'+it.en),title:g.name+(ch.length>1?` · deel ${ci+1}`:''),sub:`Zinnen leren en oefenen (${c.length})`}))});
   if(U==='c1')L.push({id:`${U}|sy`,unit:U,kind:'sy',title:'Zinnen nazeggen',sub:'Zeg je Stones hardop',pass:.6});
@@ -857,7 +1170,8 @@ function startLevel(l){S.lv=l;S.flash=null;Q=null;R=null;const keep=[S.unit,S.gw
   try{
   if(l.kind==='w'){S.gw=l.group;const [A,B]=split();qs=[...wordQs('wcards').filter(inK).sort(byK).map(q=>Object.assign(q,{learn:true})),...shuffle([...wordQs('wchoice').filter(q=>A.has(q.key)),...wordQs('wtype').filter(q=>B.has(q.key))])]}
   else if(l.kind==='s'){S.gs=l.group;const [A,B]=split();qs=[...allStones().filter(it=>it.group===l.group&&l.keys.includes(it.key)).map(it=>({t:'card',learn:true,front:it.en,back:it.nl,say:it.en,key:it.key})),...shuffle([...stoneQs('sbuild').filter(q=>A.has(q.key)),...stoneQs('stype').filter(q=>B.has(q.key))])]}
-  else if(l.kind==='test'){const BG=UNITS.filter(u=>u.id!=='c1');const mine=i=>i%4===l.n-1;let wi=0,si=0,gi=0;const W=[],St=[],G=[];
+  else if(l.kind==='clock'){qs=clockQs()}
+  else if(l.kind==='test'){const BG=l.src?CH.filter(u=>u.id===l.src):UNITS.filter(u=>u.id!=='c1');const M=l.m||4;const mine=i=>i%M===l.n-1;let wi=0,si=0,gi=0;const W=[],St=[],G=[];
     BG.forEach(u=>{S.unit=u.id;S.gw=S.gs=S.gg='';const wk=new Set(),sk=new Set(),gk=new Set();
       u.words.forEach(g=>g.items.forEach(it=>{if(mine(wi++))wk.add(u.id+':'+it.en)}));
       u.stones.forEach(g=>g.items.forEach(it=>{if(mine(si++))sk.add(u.id+':'+it.en)}));
@@ -875,9 +1189,16 @@ function startLevel(l){S.lv=l;S.flash=null;Q=null;R=null;const keep=[S.unit,S.gw
   Q={kind:'lv',qs,i:0,right:0,wrong:[],fb:null,flip:false,build:[],done:false,level:l,test:l.kind==='test',scored:qs.filter(q=>!q.learn).length};render()}
 function recordLevel(l,p){const pass=l.pass||PASS;const prev=store.lv[l.id]||{};const ok=p>=pass;const stars=p>=1?3:p>=.9?2:ok?1:0;const first=ok&&!prev.passed;
   store.lv[l.id]={passed:!!prev.passed||ok,best:Math.max(prev.best||0,Math.round(p*100)),stars:Math.max(prev.stars||0,stars)};save();return {ok,first,stars:ok?stars:0}}
-const KIND_ICON={w:'flower',s:'heart',sy:'smile',g:'bolt',n:'sparkle',ra:'sparkle',a:'sparkle',v:'moon',rw:'star',boss:'rainbow',test:'bolt'};
-const KIND_CAT={w:'words',s:'stones',sy:'speak',g:'gram',n:'speak',ra:'speak',a:'speak',v:'speak',rw:'words',boss:'teach',test:'teach'};
+const KIND_ICON={clock:'moon',w:'flower',s:'heart',sy:'smile',g:'bolt',n:'sparkle',ra:'sparkle',a:'sparkle',v:'moon',rw:'star',boss:'rainbow',test:'bolt'};
+const KIND_CAT={clock:'stones',w:'words',s:'stones',sy:'speak',g:'gram',n:'speak',ra:'speak',a:'speak',v:'speak',rw:'words',boss:'teach',test:'teach'};
 let toast=null;
+function pickUnit(){if(store.part==='ch'){const c=JOURNEY.filter(u=>partOf(u)==='ch');return (c.find(u=>u.id===store.unit)||c.find(u=>!unitDone(u))||c[0]).id}
+  const b=JOURNEY.filter(u=>partOf(u)==='bg');return (b.find(u=>!unitDone(u))||b[b.length-1]).id}
+function chapExtras(u){const I=CHINFO[u.id];if(!I)return '';const ck=(k,t,btns)=>`<div class="check"><input type="checkbox" id="c-${k}" data-act="chk" data-v="${k}" ${store.checks[k]?'checked':''}><label for="c-${k}" style="flex:1">${esc(t)}${(btns||[]).length?`<span class="row" style="margin-top:6px">${btns.map(([l,id])=>`<button type="button" class="btn small" data-act="golv" data-v="${esc(id)}">Oefen: ${esc(l)}</button>`).join('')}</span>`:''}</label></div>`;
+  const blk=(h,arr,pre)=>`<div class="stack"><h3>${h}</h3>${arr.map((g,i)=>ck(u.id+pre+i,g[0],g[1])).join('')}</div>`;
+  return `<details class="goals" open><summary>Toetsdoelen: ${esc(I.test)} (${esc(u.label)})</summary><div class="stack" style="margin-top:8px">${blk('Kun je…',I.kun,'k')}${blk('Ken je…',I.ken,'n')}${blk('Weet je…',I.weet,'w')}</div></details>
+  <details class="goals"><summary>Maken en doen (aftekening werkboek)</summary><div class="stack" style="margin-top:8px"><span class="muted">Hoofdstuk 2 en 3 in je werkboek vormen samen 1 aftekening.</span>${I.doen.map((t,i)=>ck(u.id+'d'+i,t)).join('')}<span class="muted">Herkansing? Maak dan de Revision &amp; Enrichment-opdrachten vanaf bladzijde 179.</span></div></details>
+  <div class="note"><b>Planning</b> · ${esc(I.plan)}</div>`}
 function viewStart(){
   if(Q&&Q.level)return quizHTML();
   if(R&&S.lv&&S.lv.kind==='sy')return repeatHTML();
@@ -887,17 +1208,17 @@ function viewStart(){
   const hero=all?`<div class="award">${stk('rainbow')}<div><b class="hero" style="font-size:1.6rem">Thema gehaald!</b><div>Wat een topprestatie met ${esc(u.label)}.</div>${L.some(x=>x.kind==='boss')?`<div class="row" style="margin-top:8px"><button class="btn" data-act="lv" data-v="${L.findIndex(x=>x.kind==='boss')}">Eindlevel opnieuw</button></div>`:''}${nextU&&unitOpenI(ui+1)?`<div class="row" style="margin-top:8px"><button class="btn primary" data-act="unit" data-v="${nextU.id}">Naar ${esc(nextU.label)} →</button></div>`:'<div><b>Je hebt de hele reis voltooid!</b></div>'}</div></div>`
    :`<div class="nextlvl cat-${KIND_CAT[cl.kind]}">${stk(KIND_ICON[cl.kind])}<div class="lvtxt"><span class="field-label">Level ${cur+1} van ${L.length}</span><b>${esc(cl.title)}</b><small>${esc(cl.sub)}</small></div><button class="btn primary big" data-act="lv" data-v="${cur}">Start</button></div>`;
   const row=(l,i)=>{const st=store.lv[l.id]||{};const open=levelOpen(L,i);const cls=passed(l)?'done':i===cur?'now':open?'open':'lock';
-    return `<li class="lvrow ${cls} cat-${KIND_CAT[l.kind]}"><span class="nr">${i+1}</span>${stk(KIND_ICON[l.kind])}<span class="lvt"><b>${esc(l.title)}</b><small>${esc(l.sub)}${st.best?` · beste score ${st.best}%`:''}</small></span><span class="rt" aria-label="${passed(l)?(st.stars||1)+' van 3 sterren':open?'open':'op slot'}">${passed(l)?`<span class="stars">${starsTxt(st.stars||1)}</span>`:i===cur?'<span class="nowtag">NU</span>':open?'':'🔒'}</span>${open&&(passed(l)||(store.unlockAll&&i!==cur))?`<button class="btn small" data-act="lv" data-v="${i}">${passed(l)?'Opnieuw':'Start'}</button>`:''}</li>`};
+    return `<li class="lvrow ${cls} cat-${KIND_CAT[l.kind]}"><span class="nr">${i+1}</span>${stk(KIND_ICON[l.kind])}<span class="lvt"><b>${esc(l.title)}</b><small>${esc(l.sub)}${st.best?` · beste score ${st.best}%`:''}</small></span><span class="rt" aria-label="${passed(l)?(st.stars||1)+' van 3 sterren':open?'open':'op slot'}">${passed(l)?`<span class="stars">${starsTxt(st.stars||1)}</span>`:i===cur?'<span class="nowtag">NU</span>':open?'':'🔒'}</span>${open&&(passed(l)||((store.unlockAll||l.free)&&i!==cur))?`<button class="btn small" data-act="lv" data-v="${i}">${passed(l)?'Opnieuw':'Start'}</button>`:''}</li>`};
   const secs=[];L.forEach((l,i)=>{const n=SEC[l.kind];let g=secs[secs.length-1];if(!g||g.n!==n){g={n,items:[]};secs.push(g)}g.items.push([l,i])});
   const path=secs.map(g=>{const d=g.items.filter(([l])=>passed(l)).length;const t=g.items.length;
-    return `<div class="sec"><div class="sechead"><h3>${esc(g.n)}</h3><span class="muted" style="font-variant-numeric:tabular-nums">${d} / ${t}</span><div class="bar mini" aria-hidden="true"><i style="width:${d/t*100}%"></i></div></div><ol class="path">${g.items.map(([l,i])=>row(l,i)).join('')}</ol></div>`}).join('');
+    return `<div class="sec"><div class="sechead"><h3>${esc(g.n)}</h3><span class="muted" style="font-variant-numeric:tabular-nums">${d} / ${t}</span><div class="bar mini" aria-hidden="true"><i style="width:${d/t*100}%"></i></div></div>${SECD[g.n]?`<span class="muted">${esc(SECD[g.n])}</span>`:''}<ol class="path">${g.items.map(([l,i])=>row(l,i)).join('')}</ol></div>`}).join('');
   const flash=S.flash&&S.flash.length?awardHTML(S.flash):'';S.flash=null;
   return `<h2>${esc(u.label)}</h2>
   ${flash}${hero}
   <div class="row"><div class="bar" aria-hidden="true"><i style="width:${done/L.length*100}%"></i></div><span class="muted" style="font-variant-numeric:tabular-nums"><b>${Math.round(done/L.length*100)}%</b> van dit thema · ${done} van ${L.length}</span></div>
   
-  <div class="stack"><h3>Jouw pad</h3><span class="muted">Haal in elk level minstens 80% om het volgende level te openen. Haal je het Eindlevel, dan opent het volgende thema.</span>${path}</div>
-  ${stickerBook()}
+  <div class="stack"><h3>${u.free?'Kies waar je mee oefent':'Jouw pad'}</h3><span class="muted">${u.free?'Alles staat open: kies zelf wat je wilt oefenen. Een level haal je met minstens 80% (oefentoets: 55%).':'Haal in elk level minstens 80% om het volgende level te openen. Haal je het Eindlevel, dan opent het volgende thema.'}</span>${path}</div>
+  ${u.chap?chapExtras(u):''}${stickerBook()}
   ${u.id==='c1'?`<details class="goals"><summary>Toetsdoelen (blz. 87)</summary><div class="stack" style="margin-top:8px">${GOALS.map((g,i)=>`<div class="check"><input type="checkbox" id="chk${i}" data-act="chk" data-v="${i}" ${store.checks[i]?'checked':''}><label for="chk${i}" style="flex:1">${esc(g[0])}</label></div>`).join('')}</div></details>`:''}`}
 function unlockCard(){return `<div class="stack"><h3>Voor de docent</h3><div class="row"><button class="btn" data-act="unlockall" aria-pressed="${store.unlockAll}">${store.unlockAll?'Levels weer vergrendelen':'Alle levels ontgrendelen'}</button><button class="btn" data-act="resetlv">${S.confirmReset?'Zeker weten? Klik nogmaals om alles te wissen':'Voortgang wissen'}</button></div><span class="muted">Ontgrendelen is handig om een level te laten zien in de klas. Het pad van leerlingen staat alleen op hun eigen apparaat.</span></div>`}
 
@@ -935,7 +1256,7 @@ function quizHTML(){
   const sp=q.say?`<button class="btn small speakbtn" data-act="say" data-v="${esc(q.say)}" aria-label="Luister">🔊 Luister</button>`:'';
   const fb=Q.fb?`<div class="fb ${Q.fb.ok?'ok':Q.fb.near?'near':'bad'}" role="status"><b>${Q.fb.ok?esc(Q.fb.praise||'Goed!')+' 🌟':Q.fb.near?'Bijna! Je zit er dichtbij.':esc(Q.fb.enc||'Nog niet goed')+' 💪'}</b>${Q.fb.html&&Q.fb.html!=='Goed!'?`<div class="why">${Q.fb.html}</div>`:''}${q.why?`<div class="why">${esc(q.why)}</div>`:''}</div><div class="row"><button class="btn primary" id="nextBtn" data-act="next">${Q.i+1>=Q.qs.length?'Resultaat':'Volgende'}</button>${q.say?`<button class="btn" data-act="say" data-v="${esc(q.say)}">🔊 Nog een keer</button>`:''}</div>`:'';
   if(q.t==='choice'){
-    return head+`<div class="field-label">${esc(q.sub||'')}</div><div class="prompt">${esc(q.prompt)}</div>${sp?`<div>${sp}</div>`:''}
+    return head+`<div class="field-label">${esc(q.sub||'')}</div><div class="prompt">${esc(q.prompt)}</div>${q.svg?`<div class="clockwrap">${q.svg}</div>`:''}${sp?`<div>${sp}</div>`:''}
       <div class="opts">${q.opts.map((o,i)=>`<button class="opt ${Q.fb?(i===q.a?'ok':i===Q.sel?'bad':''):''}" data-act="pick" data-v="${i}" ${Q.fb?'disabled':''}>${esc(o)}</button>`).join('')}</div>${fb}`}
   if(q.t==='type'){
     return head+`<div class="field-label">${esc(q.sub)}</div><div class="prompt ${q.mode==='sentence'?'sent':''}">${esc(q.prompt)}</div>${q.mode==='spell'&&sp?`<div>${sp}</div>`:''}
@@ -1070,7 +1391,7 @@ async function exportCSV(){const csv=buildCSV();T.csv=csv;let ok=false;
 
 /* ---------- renderen ---------- */
 function render(){
-  if(!S.unitSet){S.unit=JOURNEY[curUnitIdx()].id;S.unitSet=true}$('#units').innerHTML=journeyHTML();
+  if(!S.unitSet){S.unit=pickUnit();S.unitSet=true}$('#units').innerHTML=journeyHTML();
   $('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab t-${k}" role="tab" aria-selected="${S.tab===k}" data-act="tab" data-v="${k}">${l}</button>`).join('');
   const v=$('#view');v.className='view cat-'+(S.tab==='start'&&S.lv?(KIND_CAT[S.lv.kind]||'teach'):CAT[S.tab]);
   const fn={start:viewStart,teach:()=>viewTeach()+unlockCard()}[S.tab];
@@ -1086,6 +1407,8 @@ document.addEventListener('click',e=>{
   switch(act){
     case 'tab':S.tab=v;Q=null;R=null;render();break;
     case 'unit':{const ui=JOURNEY.findIndex(x=>x.id===v);if(ui<0||!unitOpenI(ui))break}S.unit=v;store.unit=v;save();S.gw=S.gs=S.gg='';Q=null;R=null;render();break;
+    case 'part':store.part=v;save();S.unit=pickUnit();store.unit=S.unit;S.gw=S.gs=S.gg='';Q=null;R=null;S.lv=null;render();break;
+    case 'golv':{const L=levelsOf(curUnit());const i=L.findIndex(x=>x.id===curUnit().id+'|'+v);if(i>=0){S.tab='start';startLevel(L[i])}break}
     case 'grp':S[el.dataset.k]=v;render();break;
     case 'n':S.n=+v;render();break;
     case 'chk':store.checks[v]=el.checked;save();break;
@@ -1142,3 +1465,4 @@ if(hasTTS){try{speechSynthesis.getVoices()}catch(e){}}
 render();
 })();
 </script>
+</body></html>
